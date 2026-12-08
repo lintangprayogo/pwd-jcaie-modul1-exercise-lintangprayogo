@@ -26,17 +26,22 @@ expenses = [
 # Write your solution below
 data = []
 counter = 1
+categories = ["Food and Beverage", "Transportation", "Payment and Installation", "Entertainment", "Others"]
 
 while counter <= 5:
-    category = input("category : ")
+
 
     try:
+        category = int(input("category : "))
         amount = float(input("amount : "))
     except ValueError:
         print("Amount harus angka, coba lagi.")
         continue  # ulangi tanpa menambah counter
-
-    data.append({"category": category, "amount": amount})
+    if 1 <= category <= 5:
+     data.append({"category": categories[category-1], "amount": amount})
+    else:
+       print("category tidak sesuai.")
+       continue
     counter += 1
 
 print(data)

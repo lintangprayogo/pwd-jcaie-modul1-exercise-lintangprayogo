@@ -24,28 +24,14 @@ Invalid category!
 """
 
 # Write your solution below
-CATEGORIES = [
-    "Food and Beverage",
-    "Transportation",
-    "Payment and Installation",
-    "Entertainment",
-    "Others",
-]
-
-print("\nPlease choose a category:")
-for number, name in enumerate(CATEGORIES, start=1):
-    print(f"{number}. {name}")
-
-while True:
-    try:
-        category = int(input("Input: "))
-    except ValueError:
-        print("Invalid category! Please enter a number.")
-        continue
-
-    if 1 <= category <= len(CATEGORIES):
-        print("Category accepted.")
-        print(f"You chose: {CATEGORIES[category - 1]}")
-        break
-
-    print("Invalid category!")
+print(f"\nplease input category")
+print(f"1.Food and Beverage\n2.Transportation\n3.Payment and Installation\n4.Entertainment\n5.Others")
+print("input:")
+try:
+    category = int(input())
+    if 1 <= category <= 5:
+        print("Category accepted")
+    else:
+        print("Invalid category")
+except ValueError:
+    print("Invalid category")
