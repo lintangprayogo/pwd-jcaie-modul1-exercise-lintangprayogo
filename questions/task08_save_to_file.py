@@ -35,3 +35,44 @@ expenses = [
 ]
 
 # Write your solution below
+
+def write_item():
+    items = []
+    x = 1
+    while x!=0:
+        print("Nama Barang :")
+        item_name = input()
+        print("Harga Barang :")
+        price = int(input())
+        print("Qty Barang :")
+        qty = int(input())
+        total = price * qty
+        items.append(f"{item_name},{qty},{total}")
+
+        print("enter 0 to exit :")
+        x = input()
+        if x == "0":
+            break
+
+    file = open("invoice.txt", "w")
+    for item in items:
+        file.write(item + "\n")
+    file.close()
+    return
+
+def read_item(discoun_rate:float):
+    file = open("invoice.txt", "r")      
+    for line in file:                    
+        line = line.strip()              
+        data = line.split(",")          
+        total = int(data[2])
+        name = data[0]
+        discount_amount= (total * discoun_rate) / 100
+        final_total = total - discount_amount           
+        print(f"name:{name}\n total:{total}\n discount: {discount_amount}\n final : {final_total}")
+    file.close()   
+    return  
+
+
+write_item()
+read_item(10)

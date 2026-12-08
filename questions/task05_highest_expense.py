@@ -28,3 +28,13 @@ expenses = [
 ]
 
 # Write your solution below
+# Write your solution below
+max = -99999999999 
+index = -1
+for i, expense in enumerate(expenses, start=0):
+    if(max<expense['amount']):
+        index = i
+
+if(index>0):
+    expense=expenses[index]
+    print(f"Highest Expense\nCategory : {expense['category']}\nAmount   : Rp{expense['amount']}")

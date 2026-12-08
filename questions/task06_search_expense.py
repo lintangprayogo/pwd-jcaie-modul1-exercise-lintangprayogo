@@ -39,3 +39,20 @@ expenses = [
 ]
 
 # Write your solution below
+categories = ["Food and Beverage", "Transportation", "Payment and Installation", "Entertainment", "Others"]
+
+for i, cat in enumerate(categories, start=1):
+    print(f"{i}. {cat}")
+
+try:
+    choice = int(input("Pilih category: "))
+    amount = int(input("Amount: "))
+except ValueError:
+    print("Input harus angka.")
+else:
+    if 1 <= choice <= len(categories):
+        category = categories[choice - 1]
+        expenses.append({"category": category, "amount": amount})
+        print(f"Ditambahkan: {category} : Rp{amount}")
+    else:
+        print("Invalid category")
