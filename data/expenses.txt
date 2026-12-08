@@ -1,0 +1,3 @@
+Food and Beverage,50000
+Transportation,20000
+Entertainment,100000
