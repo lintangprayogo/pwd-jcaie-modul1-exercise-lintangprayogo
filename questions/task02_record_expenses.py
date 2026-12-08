@@ -24,8 +24,19 @@ expenses = [
 """
 
 # Write your solution below
-counter=1
-expense=[]
-while(counter<=5):
-    category = input("category :")
-    amount =  ("amount :")
+data = []
+counter = 1
+
+while counter <= 5:
+    category = input("category : ")
+
+    try:
+        amount = float(input("amount : "))
+    except ValueError:
+        print("Amount harus angka, coba lagi.")
+        continue  # ulangi tanpa menambah counter
+
+    data.append({"category": category, "amount": amount})
+    counter += 1
+
+print(data)

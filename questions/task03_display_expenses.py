@@ -29,3 +29,6 @@ expenses = [
 ]
 
 # Write your solution below
+print("No\tCategory\tAmount")
+for i, expense in enumerate(expenses, start=1):
+    print(f"{i}\t{expense['category']}\t\t{expense['amount']}")
