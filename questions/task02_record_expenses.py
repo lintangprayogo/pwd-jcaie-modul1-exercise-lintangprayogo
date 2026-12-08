@@ -38,7 +38,7 @@ while counter <= 5:
         print("Amount harus angka, coba lagi.")
         continue  # ulangi tanpa menambah counter
     if 1 <= category <= 5:
-     data.append({"category": category, "amount": amount})
+     data.append({"category": categories[category-1], "amount": amount})
     else:
        print("category tidak sesuai.")
        continue
