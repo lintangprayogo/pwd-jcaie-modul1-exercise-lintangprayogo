@@ -39,20 +39,44 @@ expenses = [
 ]
 
 # Write your solution below
-categories = ["Food and Beverage", "Transportation", "Payment and Installation", "Entertainment", "Others"]
+categories = ["Food and Beverage", "Transportation", "Payment and Installment", "Entertainment", "Others"]
 
-for i, cat in enumerate(categories, start=1):
-    print(f"{i}. {cat}")
 
-try:
-    choice = int(input("Pilih category: "))
-    amount = int(input("Amount: "))
-except ValueError:
-    print("Input harus angka.")
-else:
-    if 1 <= choice <= len(categories):
-        category = categories[choice - 1]
-        expenses.append({"category": category, "amount": amount})
-        print(f"Ditambahkan: {category} : Rp{amount}")
-    else:
+def format_rupiah(amount):
+    return f"Rp{amount:,}".replace(",", ".")
+
+
+def search_expenses(expenses, category):
+    """Kembalikan list pengeluaran yang kategorinya sama dengan `category`."""
+    return [e for e in expenses if e["category"] == category]
+
+
+def search_menu():
+    for i, cat in enumerate(categories, start=1):
+        print(f"{i}. {cat}")
+
+    try:
+        choice = int(input("Cari category: "))
+    except ValueError:
+        print("Input harus angka.")
+        return
+
+    if not 1 <= choice <= len(categories):
         print("Invalid category")
+        return
+
+    category = categories[choice - 1]
+    results = search_expenses(expenses, category)
+
+    if not results:
+        print(f"Tidak ada pengeluaran untuk {category}.")
+        return
+
+    print(f"\nHasil pencarian: {category}")
+    for i, e in enumerate(results, start=1):
+        print(f"{i}. {format_rupiah(e['amount'])}")
+    total = sum(e["amount"] for e in results)
+    print(f"Total: {format_rupiah(total)}")
+
+
+search_menu()
